@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AMRED Agro &mdash; Fresh groceries, delivered fast</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Top strip -->
+  <div class="top-strip">&#127793; Delivery slots: Morning 8&ndash;10 AM &amp; Evening 6&ndash;8 PM &middot; Free delivery on your first order</div>
+
+  <!-- Main header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">AMRED</span><span class="brand-sub">Agro</span>
+      </div>
+
+      <button class="location-pill" id="locationPill" title="Detect my location">
+        <span class="loc-pin">&#128205;</span>
+        <span class="loc-text">
+          <span class="loc-label" id="locLabel">Delivering to</span>
+          <span class="loc-value" id="locValue">Tap to detect location</span>
+        </span>
+      </button>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="Search for atta, rice, vegetables, milk..." />
+      </div>
+
+      <div class="account-wrap" id="accountWrap">
+        <button class="account-btn" id="accountBtn">
+          <span class="account-avatar" id="accountAvatar">&#128100;</span>
+          <span id="accountLabel">Sign in</span>
+          <span class="account-caret" id="accountCaret" style="display:none;">&#9662;</span>
+        </button>
+        <div class="account-menu" id="accountMenu">
+          <div class="account-menu-head">
+            <p class="account-menu-name" id="menuName"></p>
+            <p class="account-menu-email" id="menuEmail"></p>
+          </div>
+          <button class="account-menu-item" id="menuMyOrders">&#128230; My Orders</button>
+          <button class="account-menu-item danger" id="menuSignout">&#9099; Sign out</button>
+        </div>
+      </div>
+
+      <button class="cart-btn" id="cartToggle">
+        <span class="cart-icon">&#128722;</span>
+        <span class="cart-label">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <!-- Category icon rail -->
+    <nav class="categories" id="categoryNav">
+      <button class="cat-btn active" data-category="all">
+        <span class="cat-icon">&#128722;</span><span>All</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <!-- Hero banner carousel -->
+    <section class="banner-carousel" id="bannerCarousel">
+      <div class="banner-track" id="bannerTrack">
+        <div class="banner-slide banner-1">
+          <div class="banner-text">
+            <span class="banner-tag">Farm fresh, daily</span>
+            <h1>Straight from the<br/>farm to your table</h1>
+            <p>Locally grown vegetables &amp; fruits, harvested fresh</p>
+          </div>
+        </div>
+        <div class="banner-slide banner-2">
+          <div class="banner-text">
+            <span class="banner-tag">Two delivery slots daily</span>
+            <h1>Morning 8&ndash;10 AM<br/>Evening 6&ndash;8 PM</h1>
+            <p>Pick whichever slot suits your day, every single day</p>
+          </div>
+        </div>
+        <div class="banner-slide banner-3">
+          <div class="banner-text">
+            <span class="banner-tag">New customer offer</span>
+            <h1>Get &#8377;50 off<br/>on first order</h1>
+            <p>Use code AMRED50 at checkout</p>
+          </div>
+        </div>
+      </div>
+      <div class="banner-dots" id="bannerDots"></div>
+    </section>
+
+    <!-- Delivery slots info -->
+    <section class="slots-strip">
+      <div class="slot-card">
+        <span class="slot-icon">&#127749;</span>
+        <div>
+          <strong>Morning slot</strong>
+          <p>8:00 AM &ndash; 10:00 AM</p>
+        </div>
+      </div>
+      <div class="slot-card">
+        <span class="slot-icon">&#127766;</span>
+        <div>
+          <strong>Evening slot</strong>
+          <p>6:00 PM &ndash; 8:00 PM</p>
+        </div>
+      </div>
+      <div class="slot-card slot-note">
+        <span class="slot-icon">&#128197;</span>
+        <div>
+          <strong>Order anytime</strong>
+          <p>choose your preferred slot at checkout</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deals strip -->
+    <section class="deals-strip">
+      <div class="deal-card"><span class="deal-icon">&#128666;</span><div><strong>Free delivery</strong><p>on orders above &#8377;299</p></div></div>
+      <div class="deal-card"><span class="deal-icon">&#9201;&#65039;</span><div><strong>Quick delivery</strong><p>essentials in under 2 hrs</p></div></div>
+      <div class="deal-card"><span class="deal-icon">&#9989;</span><div><strong>Quality assured</strong><p>verified &amp; fresh produce</p></div></div>
+      <div class="deal-card"><span class="deal-icon">&#8617;&#65039;</span><div><strong>Easy returns</strong><p>hassle-free replacements</p></div></div>
+    </section>
+
+    <!-- Search results / filtered view -->
+    <section id="searchResultsSection" class="hidden">
+      <h2 class="section-title">Search results</h2>
+      <div class="product-grid" id="searchGrid"></div>
+    </section>
+
+    <!-- Category rows (default view) -->
+    <div id="categoryRows"></div>
+
+  </main>
+
+  <!-- Cart drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="closeCart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">&#8377;0</span>
+      </div>
+      <button class="btn-primary full-width" id="checkoutBtn">Proceed to checkout</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Login / signup modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="authTitle">Sign in</h2>
+        <button class="icon-btn" id="closeAuth">&times;</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Email
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required placeholder="********" />
+        </label>
+        <button type="submit" class="btn-primary full-width">Sign in</button>
+        <p class="auth-switch">New here? <a href="#" id="showSignup">Create an account</a></p>
+      </form>
+
+      <form id="signupForm" class="hidden">
+        <label>Full name
+          <input type="text" id="signupName" required placeholder="e.g. Aditi Rao" />
+        </label>
+        <label>Email
+          <input type="email" id="signupEmail" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="signupPassword" required minlength="6" placeholder="at least 6 characters" />
+        </label>
+        <button type="submit" class="btn-primary full-width">Create account</button>
+        <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Delivery details</h2>
+        <button class="icon-btn" id="closeCheckout">&times;</button>
+      </div>
+      <form id="checkoutForm">
+        <label>Full name
+          <input type="text" id="custName" required placeholder="e.g. Aditi Rao" />
+        </label>
+        <label>Phone number
+          <input type="tel" id="custPhone" required placeholder="e.g. 9876543210" pattern="[0-9]{10}" />
+        </label>
+        <label>Delivery address
+          <textarea id="custAddress" required placeholder="House no, street, area, city, pincode"></textarea>
+        </label>
+        <label>Delivery slot
+          <select id="custSlot" required>
+            <option value="Morning 8:00 AM - 10:00 AM">Morning &middot; 8:00 AM &ndash; 10:00 AM</option>
+            <option value="Evening 6:00 PM - 8:00 PM">Evening &middot; 6:00 PM &ndash; 8:00 PM</option>
+          </select>
+        </label>
+        <div class="modal-total-row">
+          <span>Order total</span>
+          <span id="modalTotal">&#8377;0</span>
+        </div>
+        <button type="submit" class="btn-primary full-width">Place order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order confirmation modal -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-card confirm-card">
+      <div class="check-circle">&#10003;</div>
+      <h2>Order placed!</h2>
+      <p>Order ID: <code id="confirmOrderId"></code></p>
+      <p id="confirmTotal"></p>
+      <p id="confirmSlot" style="color:#2e7d4f;font-weight:600;font-size:13px;"></p>
+      <button class="btn-primary full-width" id="confirmCloseBtn">Continue shopping</button>
+    </div>
+  </div>
+
+  <!-- My orders modal -->
+  <div class="modal" id="ordersModal">
+    <div class="modal-card orders-card">
+      <div class="modal-header">
+        <h2>My orders</h2>
+        <button class="icon-btn" id="closeOrders">&times;</button>
+      </div>
+      <div id="ordersList">
+        <p class="empty-msg">Loading your orders...</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">AMRED <span>Agro</span></div>
+      <p class="footer-slots">&#127793; Delivery slots: Morning 8:00&ndash;10:00 AM &amp; Evening 6:00&ndash;8:00 PM, every day</p>
+      <p>Demo build for local testing &mdash; modeled after JioMart's grocery experience. Not a real store.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  amred-agro:
+    build: .
+    image: amred-agro:latest
+    container_name: amred-agro
+    ports:
+      - "80:3000"
+    restart: unless-stopped
+    environment:
+      - ADMIN_EMAIL=admin@amredagro.com
+      - ADMIN_PASSWORD=change-this-password
+      - JWT_SECRET=change-this-to-a-long-random-string
+    volumes:
+      - ./data:/app/data

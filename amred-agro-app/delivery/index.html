@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AMRED Agro &mdash; Delivery</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Login screen -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="deliveryLoginForm">
+      <h1>AMRED Agro <span>Delivery</span></h1>
+      <p class="login-sub">Sign in with the account your admin created for you</p>
+      <label>Email
+        <input type="email" id="delEmail" required placeholder="you@amredagro.com" />
+      </label>
+      <label>Password
+        <input type="password" id="delPassword" required placeholder="********" />
+      </label>
+      <button type="submit" class="btn-primary full-width">Sign in</button>
+      <p class="login-hint">Don't have an account? Ask your admin to create one for you from the admin panel's "Delivery Staff" tab.</p>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard hidden" id="dashboard">
+    <header class="del-topbar">
+      <div class="del-brand">AMRED <span>Delivery</span></div>
+      <div class="del-user">
+        <span id="delNameLabel"></span>
+        <button class="logout-btn" id="logoutBtn">Sign out</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="pending">To deliver</button>
+      <button class="tab-btn" data-tab="completed">Completed</button>
+    </nav>
+
+    <section class="tab-panel" id="tab-pending">
+      <div class="panel-header">
+        <h2>Orders to deliver</h2>
+        <button class="icon-action" id="refreshPending">&#x21bb; Refresh</button>
+      </div>
+      <div id="pendingList" class="orders-cards"></div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-completed">
+      <div class="panel-header">
+        <h2>Delivered orders</h2>
+        <button class="icon-action" id="refreshCompleted">&#x21bb; Refresh</button>
+      </div>
+      <div id="completedList" class="orders-cards"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

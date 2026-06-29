@@ -1,0 +1,140 @@
+:root {
+  --green: #1d9e75;
+  --green-dark: #0f6e56;
+  --amber: #f2a623;
+  --bg: #f5f4ef;
+  --card-bg: #ffffff;
+  --text: #1f2421;
+  --text-muted: #6b6f6c;
+  --border: #e7e5df;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Poppins', Arial, sans-serif; background: var(--bg); color: var(--text); }
+.hidden { display: none !important; }
+
+/* Login screen */
+.login-screen {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #e1f5ee, #f4eedb);
+  padding: 20px;
+}
+.login-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 32px;
+  width: 100%; max-width: 380px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.login-card h1 { font-size: 22px; margin: 0 0 4px; color: var(--green-dark); }
+.login-card h1 span { color: var(--amber); }
+.login-sub { color: var(--text-muted); font-size: 13px; margin: 0 0 20px; }
+.login-card label { display: block; font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 14px; }
+.login-card input {
+  width: 100%; margin-top: 6px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 14px;
+}
+.login-hint { font-size: 11px; color: var(--text-muted); margin-top: 16px; line-height: 1.5; }
+
+.btn-primary {
+  background: var(--green); color: #fff; border: none; border-radius: 8px;
+  padding: 11px 20px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit;
+}
+.btn-primary:hover { background: var(--green-dark); }
+.full-width { width: 100%; }
+
+/* Dashboard */
+.admin-topbar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.admin-brand { font-size: 18px; font-weight: 700; color: var(--green-dark); }
+.admin-brand span { color: var(--amber); }
+.admin-user { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--text-muted); }
+.logout-btn {
+  background: none; border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: inherit; color: var(--text);
+}
+.logout-btn:hover { background: #f1efe8; }
+
+.tabs { display: flex; gap: 8px; padding: 16px 24px 0; }
+.tab-btn {
+  border: none; background: none; padding: 10px 4px; font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: inherit; color: var(--text-muted);
+  border-bottom: 2px solid transparent; margin-right: 16px;
+}
+.tab-btn.active { color: var(--green-dark); border-bottom-color: var(--green); font-weight: 600; }
+
+.tab-panel { padding: 20px 24px 40px; }
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.panel-header h2 { margin: 0; font-size: 18px; }
+
+.table-wrap { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  text-align: left; padding: 12px 16px; background: #f1efe8; color: var(--text-muted);
+  font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.data-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; display: block; }
+
+.row-actions { display: flex; gap: 8px; }
+.icon-action {
+  border: 1px solid var(--border); background: #fff; border-radius: 6px;
+  padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.icon-action.danger { color: #a32d2d; border-color: #f0bbbb; }
+.icon-action:hover { background: #f1efe8; }
+
+.status-select {
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px;
+  font-size: 12px; font-family: inherit; background: #fff;
+}
+.status-pill {
+  display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+}
+.status-Placed { background: #e6f1fb; color: #0c447c; }
+.status-Packed { background: #faeeda; color: #854f0b; }
+.status-Out-for-delivery { background: #eeedfe; color: #3c3489; }
+.status-Delivered { background: #eaf3de; color: #27500a; }
+.status-Cancelled { background: #fcebeb; color: #791f1f; }
+
+.empty-row td { text-align: center; color: var(--text-muted); padding: 32px; }
+
+/* Modal (shared pattern with storefront) */
+.modal { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.35); }
+.modal.show { display: flex; }
+.modal-card { background: var(--card-bg); border-radius: var(--radius); padding: 24px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.modal-header h2 { margin: 0; font-size: 18px; }
+.icon-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); line-height: 1; }
+
+#productForm label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 14px; color: var(--text-muted); }
+#productForm input { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--text); }
+
+.variants-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.03em;
+  margin: 4px 0 8px;
+}
+.variant-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.variant-row input {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 6px; font-family: inherit; font-size: 13px;
+}
+.variant-row .remove-variant {
+  background: none; border: 1px solid #f0bbbb; color: #a32d2d;
+  border-radius: 6px; width: 28px; height: 32px; cursor: pointer; font-size: 14px;
+}

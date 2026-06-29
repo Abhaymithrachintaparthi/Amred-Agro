@@ -1,0 +1,13 @@
+{
+  "name": "amred-agro-app",
+  "version": "1.0.0",
+  "description": "AMRED Agro - full grocery app, local-testable, Docker-ready",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

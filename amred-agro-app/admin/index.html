@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AMRED Agro &mdash; Admin</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Login screen -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="adminLoginForm">
+      <h1>AMRED Agro <span>Admin</span></h1>
+      <p class="login-sub">Sign in to manage products and orders</p>
+      <label>Email
+        <input type="email" id="adminEmail" required placeholder="admin@amredagro.com" />
+      </label>
+      <label>Password
+        <input type="password" id="adminPassword" required placeholder="********" />
+      </label>
+      <button type="submit" class="btn-primary full-width">Sign in</button>
+      <p class="login-hint">Default seed account: admin@amredagro.com / admin123<br/>(change via ADMIN_EMAIL / ADMIN_PASSWORD env vars)</p>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard hidden" id="dashboard">
+    <header class="admin-topbar">
+      <div class="admin-brand">AMRED <span>Admin</span></div>
+      <div class="admin-user">
+        <span id="adminNameLabel"></span>
+        <button class="logout-btn" id="logoutBtn">Sign out</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="products">Products</button>
+      <button class="tab-btn" data-tab="orders">Orders</button>
+      <button class="tab-btn" data-tab="delivery">Delivery Staff</button>
+    </nav>
+
+    <!-- Products tab -->
+    <section class="tab-panel" id="tab-products">
+      <div class="panel-header">
+        <h2>Products</h2>
+        <button class="btn-primary" id="addProductBtn">+ Add product</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="productsTable">
+          <thead>
+            <tr>
+              <th>Image</th><th>Name</th><th>Category</th><th>Pack sizes &amp; prices</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="productsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders tab -->
+    <section class="tab-panel hidden" id="tab-orders">
+      <div class="panel-header">
+        <h2>Orders</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Items</th><th>Slot</th><th>Total</th><th>Placed</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTbody"></tbody>
+        </table>
+      </div>
+    </section>
+    <!-- Delivery staff tab -->
+    <section class="tab-panel hidden" id="tab-delivery">
+      <div class="panel-header">
+        <h2>Delivery staff</h2>
+        <button class="btn-primary" id="addStaffBtn">+ Add delivery staff</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin:-8px 0 16px;">
+        Accounts created here can sign in at <code>/delivery</code> to see customer
+        addresses and phone numbers for orders awaiting delivery, and mark
+        them out for delivery or delivered.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table" id="staffTable">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Added</th><th></th></tr>
+          </thead>
+          <tbody id="staffTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Add / edit product modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="productModalTitle">Add product</h2>
+        <button class="icon-btn" id="closeProductModal">&times;</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="pId" />
+        <label>Product ID (lowercase, no spaces &mdash; cannot be changed later)
+          <input type="text" id="pIdInput" required placeholder="e.g. chicken-curry-cut" />
+        </label>
+        <label>Name
+          <input type="text" id="pName" required placeholder="e.g. Chicken Curry Cut" />
+        </label>
+        <label>Category
+          <input type="text" id="pCategory" required placeholder="e.g. Meat, Vegetables, Dairy" />
+        </label>
+        <label>Image URL
+          <input type="text" id="pImage" required placeholder="https://..." />
+        </label>
+
+        <div class="variants-header">
+          <span>Pack sizes &amp; prices</span>
+          <button type="button" class="icon-action" id="addVariantRow">+ Add size</button>
+        </div>
+        <div id="variantRows"></div>
+
+        <button type="submit" class="btn-primary full-width">Save product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add delivery staff modal -->
+  <div class="modal" id="staffModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Add delivery staff</h2>
+        <button class="icon-btn" id="closeStaffModal">&times;</button>
+      </div>
+      <form id="staffForm">
+        <label>Full name
+          <input type="text" id="sName" required placeholder="e.g. Ramesh Kumar" />
+        </label>
+        <label>Email (used to sign in at /delivery)
+          <input type="email" id="sEmail" required placeholder="ramesh@amredagro.com" />
+        </label>
+        <label>Temporary password
+          <input type="text" id="sPassword" required minlength="6" placeholder="share this with the staff member" />
+        </label>
+        <button type="submit" class="btn-primary full-width">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
